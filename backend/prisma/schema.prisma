@@ -1,0 +1,27 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+model Batch {
+  id            Int      @id @default(autoincrement())
+  txHash        String   @unique
+  sumUSDC       String
+  wethOut       String
+  blockNumber   Int
+  timestamp     Int
+  createdAt     DateTime @default(now())
+}
+
+model EventLog {
+  id          Int      @id @default(autoincrement())
+  name        String
+  txHash      String
+  blockNumber Int
+  data        String
+  createdAt   DateTime @default(now())
+}

@@ -1,0 +1,161 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Privacy-Preserving DCA Bot Design System
+   Dark theme with glassmorphism effects and crypto-native aesthetics
+   All colors are HSL for precise control
+*/
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+@layer base {
+  :root {
+    /* Core Dark Theme - Privacy-focused palette */
+    --background: 220 27% 8%;          /* #0b0f14 - Deep space blue */
+    --background-secondary: 220 24% 10%; /* Slightly lighter background */
+    --foreground: 210 20% 98%;          /* Near white for contrast */
+
+    /* Glass Cards - Subtle transparency with borders */
+    --card: 220 24% 10%;                /* #121826 - Glass card background */
+    --card-glass: 220 24% 12%;          /* Elevated glass cards */
+    --card-foreground: 210 20% 98%;
+    --card-border: 220 20% 18%;         /* Subtle glass borders */
+
+    /* Privacy Primary - Indigo for trust and security */
+    --primary: 243 75% 59%;             /* #4f46e5 - Crypto indigo */
+    --primary-glow: 243 75% 69%;        /* Lighter glow variant */
+    --primary-foreground: 210 20% 98%;
+    
+    /* Success Green - For confirmed transactions */
+    --success: 158 64% 52%;             /* #10b981 - Crypto green */
+    --success-glow: 158 64% 62%;
+    --success-foreground: 210 20% 98%;
+
+    /* Warning/Pending - Amber for pending states */
+    --warning: 43 96% 56%;              /* #f59e0b - Amber */
+    --warning-glow: 43 96% 66%;
+    --warning-foreground: 220 27% 8%;
+
+    /* Error - Red for failures */
+    --destructive: 0 84% 60%;           /* #ef4444 - Error red */
+    --destructive-glow: 0 84% 70%;
+    --destructive-foreground: 210 20% 98%;
+
+    /* Muted elements */
+    --muted: 220 20% 18%;               /* Darker muted areas */
+    --muted-foreground: 215 16% 47%;    /* Muted text */
+
+    /* Accent colors */
+    --accent: 220 20% 18%;
+    --accent-foreground: 210 20% 98%;
+
+    /* Interactive elements */
+    --border: 220 20% 18%;              /* Subtle borders */
+    --input: 220 20% 16%;               /* Input backgrounds */
+    --ring: 243 75% 59%;                /* Focus rings match primary */
+
+    /* Shadows and effects */
+    --shadow-glass: 0 4px 24px -4px hsl(220 27% 8% / 0.8);
+    --shadow-glow: 0 0 32px -8px hsl(var(--primary) / 0.3);
+    --shadow-success: 0 0 32px -8px hsl(var(--success) / 0.3);
+    
+    /* Glass blur effects */
+    --glass-blur: blur(24px);
+    --glass-backdrop: rgba(18, 24, 38, 0.6);
+
+    /* Border radius for modern feel */
+    --radius: 1rem;                     /* Increased for modern look */
+
+    /* Typography scale */
+    --font-family-sans: 'Inter', system-ui, sans-serif;
+    --font-family-mono: 'JetBrains Mono', monospace;
+
+    /* Gradients for visual appeal */
+    --gradient-primary: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--primary-glow)));
+    --gradient-success: linear-gradient(135deg, hsl(var(--success)), hsl(var(--success-glow)));
+    --gradient-glass: linear-gradient(135deg, 
+      hsl(var(--card-glass) / 0.8), 
+      hsl(var(--card-glass) / 0.4));
+
+    /* Animation timings */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-spring: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: var(--font-family-sans);
+  }
+
+  /* Glass morphism utility classes */
+  .glass {
+    background: var(--glass-backdrop);
+    backdrop-filter: var(--glass-blur);
+    border: 1px solid hsl(var(--card-border));
+  }
+
+  .glass-card {
+    background: linear-gradient(135deg, 
+      hsl(var(--card-glass) / 0.8), 
+      hsl(var(--card-glass) / 0.4));
+    backdrop-filter: blur(16px);
+    border: 1px solid hsl(var(--card-border) / 0.8);
+  }
+
+  /* Glow effects for interactive elements */
+  .glow-primary {
+    box-shadow: var(--shadow-glow);
+  }
+
+  .glow-success {
+    box-shadow: var(--shadow-success);
+  }
+
+  /* Number displays with monospace font */
+  .font-mono {
+    font-family: var(--font-family-mono);
+  }
+
+  /* Privacy blur effect for encrypted data */
+  .privacy-blur {
+    filter: blur(8px);
+    transition: filter 0.3s ease;
+  }
+
+  .privacy-blur.revealed {
+    filter: blur(0px);
+  }
+
+  /* Shimmer loading animation for encrypted content */
+  .shimmer {
+    background: linear-gradient(
+      90deg,
+      hsl(var(--muted)) 0%,
+      hsl(var(--muted-foreground) / 0.2) 50%,
+      hsl(var(--muted)) 100%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 2s infinite;
+  }
+
+  @keyframes shimmer {
+    0% { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+  }
+
+  /* Smooth animations */
+  .animate-smooth {
+    transition: var(--transition-smooth);
+  }
+
+  .animate-spring {
+    transition: var(--transition-spring);
+  }
+}
